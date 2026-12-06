@@ -26,8 +26,11 @@
         },
         "Programs/MovePixelASM/MovePixelASM": {
             "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/PrimzahlSiebWS26ASM/PrimzahlSiebWS26ASM": {
+            "activeTargetType": "ITSboard_Assembly"
         }
     },
-    "activeSolution": "../Programs/MovePixelASM/MovePixelASM.csolution.yml",
+    "activeSolution": "../Programs/PrimzahlSiebWS26ASM/PrimzahlSiebWS26ASM.csolution.yml",
     "activeTarget": "ITSboard_Assembly"
 }

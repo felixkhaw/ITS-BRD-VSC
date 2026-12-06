@@ -37,7 +37,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/MovePixelASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebWS26ASM"
             },
             "args": [
                 "erase",
@@ -54,7 +54,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/MovePixelASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebWS26ASM"
             },
             "args": [
                 "load",
@@ -70,7 +70,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/MovePixelASM"
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebWS26ASM"
             },
             "args": [
                 "gdbserver",
@@ -91,7 +91,7 @@
             "type": "shell",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/MovePixelASM",
+                "cwd": "${workspaceFolder}/Programs/PrimzahlSiebWS26ASM",
                 "shell": {
                     "executable": "/bin/bash",
                     "args": [
