@@ -1,10 +1,10 @@
 #BlueJ class context
-#Sun Dec 06 14:14:14 CET 2026
+#Mon Dec 07 13:19:09 CET 2026
 comment0.target=PrimzahlSieb
 comment1.target=PrimzahlSieb()
 comment1.text=\n Initalisiert Instanzvariable.\n \n Zu beginnt enth\u00E4lt das Objekt nicht die Primzahlen.\n \n Um alle Primzahlen zu erhalten muss die Funktion sieb() aufgerufen werden.\n
 comment2.target=boolean[] getZahlen()
-comment3.params=index
+comment3.params=z
 comment3.target=boolean deleteVielfache(int)
 comment3.text=\n Setzt die Vielfachen einer Zahl auf false.\n \n Sie bekommt einen index Wert. Der Index startet bei 0. \n Das 0te Feld in dem Array Zahlen repr\u00E4sentiert die 1. \n Daraus folgt ein Versatz von i+1.\n \n @param index\:integer\n @return boolean\:true\n
 comment4.target=void sieb()

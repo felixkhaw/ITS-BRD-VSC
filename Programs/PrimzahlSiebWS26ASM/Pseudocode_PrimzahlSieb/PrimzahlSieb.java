@@ -15,8 +15,7 @@ import java.util.Arrays;
 
 public class PrimzahlSieb
 {
-    private boolean[] _zahlen = new boolean[1000];
-
+    private boolean[] _zahlen = new boolean[1001];
     /**
      * Initalisiert Instanzvariable.
      * 
@@ -26,7 +25,7 @@ public class PrimzahlSieb
      */
     public PrimzahlSieb()
     {
-        for(int i = 0; i < 1000; i++){
+        for(int i = 2; i < 1001; i++){
             this._zahlen[i] = true;
         }
     }
@@ -45,15 +44,14 @@ public class PrimzahlSieb
      * @param index:integer
      * @return boolean:true
      */
-    private boolean deleteVielfache(int index){
-        int zahl = index+1;
+    private boolean deleteVielfache(int z){
         int fact = 2;
-        while((zahl * fact) <= 1000){
-            int v = zahl * fact;
-            this._zahlen[v-1] = false;
+        while((z * fact) < 1001){
+            int v = z * fact;
+            this._zahlen[v] = false;
             fact++;
         }
-        return true;
+        return true; // Idee: Rückgabe Anzahl der gestrichenen
     }
     
     /**
@@ -61,7 +59,7 @@ public class PrimzahlSieb
      */
     public void sieb(){
         this._zahlen[0] = false; // Index 0 = Zahl: 1 nicht gleich Primzahl
-        for(int i = 1; i < 1000; i++){
+        for(int i = 2; i < 1001; i++){
             this.deleteVielfache(i);
         }
     }
@@ -71,9 +69,9 @@ public class PrimzahlSieb
      * Gibt alle Primzahlen aus bis 1000.
      */
     public void printPrimzahlen(){
-        for(int i = 0; i < 1000; i++){
+        for(int i = 2; i < 1001; i++){
             if(this._zahlen[i] == true){
-                System.out.println(i+1);
+                System.out.println(i);
             }
         }
     }

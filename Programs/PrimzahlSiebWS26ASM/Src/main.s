@@ -25,7 +25,8 @@
 	
 ; text	DCB	"Hallo liebes TI-Labor (asm-project)",0
 
-primzahlen	FILL 1000, 1	; Tausend boolean werden
+primzahlen	FILL 1001, 1	; 1001 boolean Werte [0-1000] = |1001|
+
 
 ;********************************************
 ; Code section, aligned on 8-byte boundery
@@ -40,51 +41,12 @@ primzahlen	FILL 1000, 1	; Tausend boolean werden
 	
 main	PROC
         BL 		initITSboard
-;		ldr 	r1, =DEFAULT_BRIGHTNESS
-;		ldrh 	r0, [r1]
-;		bl 		GUI_init
-;		mov 	r0, #0x00
-;		bl 		TP_Init
 		ldr		r4, =primzahlen
 		mov		r0, #0x0
-		strb	r0, [r4]
+		strb	r0, [r4]		; primzahlen[0] = false
+		strb	r0, [r4, #0x1]	; primzahlen[1] = false
 		bl		sieb
-;		LDR	r0,=text
-;       BL  lcdPrintS
-
 forever	b	forever		; nowhere to retun if main ends		
-		ENDP
-	
-; @param: int: index auf r1
-; @return: boolean:true auf r0
-deleteVielfache PROC
-		; r1 = index+1
-		; r4 = Startadresse von primzahlen
-		; r5 = Schleifenende
-		; r6 = Faktor // Starte bei 2
-		; r7 = Vielfaches
-		; r8 = index von Vielfachen -> r1 - 1
-		push 	{ r4-r12, LR }
-		add		r1, #0x1
-		ldr		r4, =primzahlen
-		mov		r5, #0x3E8	; 1000:dez = 3E8:hex
-		mov		r6, #0x2
-		mul		r7, r1, r6
-while_01
-		cmp		r7, r5
-		ble 	do_01
-		b		endwhile_01
-do_01
-		mul		r7, r1, r6
-		sub		r8, r7, #0x1
-		mov		r3, #0x0
-		strb	r3, [r4, r8]
-		add		r6, #0x1		; Faktor erhöhen
-		b		while_01
-endwhile_01
-		mov		r0, #0x1
-		pop 	{ r4-r12, LR }
-		bx		LR
 		ENDP
 
 ; @param:
@@ -93,8 +55,8 @@ sieb PROC
 		push	{ r4-r12, LR }
 		; r5 = Schleifenvariable
 		; r6 = Schleifenende
-		mov		r5, #0x1
-		mov		r6, #0x3E8
+		mov		r5, #0x2
+		mov		r6, #0x3E9
 while_02
 		cmp		r5, r6
 		ble 	do_02
@@ -108,7 +70,33 @@ endwhile_02
 		pop 	{ r4-r12, LR }
 		bx		LR
 
-	pop		{ r4-r12, LR }
-	bx		LR
+; @param: int: index auf r1
+; @return:
+deleteVielfache PROC
+		; r1 = index
+		; r4 = Startadresse von primzahlen
+		; r5 = Schleifenende
+		; r6 = Faktor // Starte bei 2
+		; r7 = Vielfaches
+		; r8 = false
+		push 	{ r4-r12, LR }
+		ldr		r4, =primzahlen
+		mov		r5, #0x3E9	; 1001:dez = 3E9:hex
+		mov		r6, #0x2
+		mov		r8, #0x0
+while_01
+		cmp		r7, r5
+		ble 	do_01
+		b		endwhile_01
+do_01
+		mul		r7, r1, r6
+		strb	r8, [r4, r7]
+		add		r6, #0x1		; Faktor erhöhen
+		b		while_01
+endwhile_01
+		pop 	{ r4-r12, LR }
+		bx		LR
+		ENDP
+
 		ALIGN
 		END
