@@ -1,102 +1,101 @@
 ;******************** (C) COPYRIGHT HAW-Hamburg ********************************
 ;* File Name          : main.s
-;* Author             : Silke Behn	
+;* Author             : Felix Knupper
 ;* Version            : V1.0
-;* Date               : 01.06.2021
-;* Description        : This is a simple main.
-;					  :
-;					  : Replace this main with yours.
-;
+;* Date               : 08.12.2026
+;* Description        : Sieb des Eratosthenes: markiert alle Primzahlen
+;*                    : von 0 bis MAX_INDEX im Byte-Feld primzahlen
+;*                    : (1 = prim, 0 = nicht prim).
 ;*******************************************************************************
-    EXTERN initITSboard
-;   EXTERN lcdPrintS            ;Display ausgabe
-;   EXTERN GUI_init
-;	EXTERN TP_Init
+
+        EXTERN  initITSboard
 
 ;********************************************
-; Data section, aligned on 4-byte boundery
-;********************************************
-	
-	AREA MyData, DATA, align = 2
-	
-;	    GLOBAL text
-
-; DEFAULT_BRIGHTNESS DCW  800
-	
-; text	DCB	"Hallo liebes TI-Labor (asm-project)",0
-
-primzahlen	FILL 1001, 1	; 1001 boolean Werte [0-1000] = |1001|
-
-
-;********************************************
-; Code section, aligned on 8-byte boundery
+; Konstanten
 ;********************************************
 
-	AREA |.text|, CODE, READONLY, ALIGN = 3
+MAX_INDEX   EQU     1000                ; Sieb bis einschliesslich 1000
+                                        ; (muss als cmp-Immediate codierbar sein)
+
+;********************************************
+; Data section, aligned on 4-byte boundary
+;********************************************
+
+        AREA    MyData, DATA, ALIGN = 2
+
+primzahlen  FILL    MAX_INDEX+1, 1, 1   ; Index i <-> Zahl i, 1 = prim, 0 = nicht prim
+
+;********************************************
+; Code section, aligned on 8-byte boundary
+;********************************************
+
+        AREA    |.text|, CODE, READONLY, ALIGN = 3
 
 ;--------------------------------------------
-; main subroutine
+; main
 ;--------------------------------------------
-	EXPORT 	main [CODE]
-	
-main	PROC
-        BL 		initITSboard
-		ldr		r4, =primzahlen
-		mov		r0, #0x0
-		strb	r0, [r4]		; primzahlen[0] = false
-		strb	r0, [r4, #0x1]	; primzahlen[1] = false
-		bl		sieb
-forever	b	forever		; nowhere to retun if main ends		
-		ENDP
+        EXPORT  main [CODE]
 
-; @param:
-; @return:
-sieb PROC
-		push	{ r4-r12, LR }
-		; r5 = Schleifenvariable
-		; r6 = Schleifenende
-		mov		r5, #0x2
-		mov		r6, #0x3E9
-while_02
-		cmp		r5, r6
-		ble 	do_02
-		b		endwhile_02
-do_02
-		mov		r1, r5
-		bl		deleteVielfache
-		add		r5, #0x1
-		b		while_02
-endwhile_02
-		pop 	{ r4-r12, LR }
-		bx		LR
+main    PROC
+        bl      initITSboard
+        bl      sieb
+forever b       forever                 ; nowhere to return if main ends
+        ENDP
 
-; @param: int: index auf r1
-; @return:
-deleteVielfache PROC
-		; r1 = index
-		; r4 = Startadresse von primzahlen
-		; r5 = Schleifenende
-		; r6 = Faktor // Starte bei 2
-		; r7 = Vielfaches
-		; r8 = false
-		push 	{ r4-r12, LR }
-		ldr		r4, =primzahlen
-		mov		r5, #0x3E9	; 1001:dez = 3E9:hex
-		mov		r6, #0x2
-		mov		r8, #0x0
+;--------------------------------------------
+; sieb: setzt alle Nicht-Primzahlen in primzahlen auf 0
+; Input Parameter  : -
+; Output Parameter : -
+; Register         : R4 = Laufvariable i (Zahl)
+;--------------------------------------------
+sieb    PROC
+        push    {r4, lr}                ; R4 muss den bl-Aufruf ueberleben
+        ldr     r0, =primzahlen
+        mov     r1, #0
+        strb    r1, [r0]                ; primzahlen[0] = 0
+        strb    r1, [r0, #1]            ; primzahlen[1] = 0
+
+        mov     r4, #2                  ; i = 2
 while_01
-		cmp		r7, r5
-		ble 	do_01
-		b		endwhile_01
+        cmp     r4, #MAX_INDEX
+        bhi     endwhile_01             ; Abbruch, wenn i > MAX_INDEX (unsigned)
 do_01
-		mul		r7, r1, r6
-		strb	r8, [r4, r7]
-		add		r6, #0x1		; Faktor erhöhen
-		b		while_01
+        mov     r0, r4                  ; Parameter: Zahl i
+        bl      deleteVielfache
+        add     r4, #1                  ; i = i + 1
+        b       while_01
 endwhile_01
-		pop 	{ r4-r12, LR }
-		bx		LR
-		ENDP
+        pop     {r4, lr}
+        bx      lr
+        ENDP
 
-		ALIGN
-		END
+;--------------------------------------------
+; deleteVielfache: setzt die Vielfachen 2n, 3n, ... <= MAX_INDEX
+;                  in primzahlen auf 0
+; Input Parameter  : R0 = Zahl n
+; Output Parameter : -
+; Register         : R4 = Startadresse primzahlen
+;                    R5 = Faktor (startet bei 2)
+;                    R6 = Vielfaches n * Faktor
+;                    R7 = 0 (Wert fuer "nicht prim")
+;--------------------------------------------
+deleteVielfache PROC
+        push    {r4-r7}                 ; kein bl -> LR muss nicht gesichert werden
+        ldr     r4, =primzahlen
+        mov     r5, #2                  ; Faktor = 2
+        mov     r7, #0
+while_02
+        mul     r6, r0, r5              ; Vielfaches = n * Faktor
+        cmp     r6, #MAX_INDEX
+        bhi     endwhile_02             ; Abbruch, wenn Vielfaches > MAX_INDEX (unsigned)
+do_02
+        strb    r7, [r4, r6]            ; primzahlen[Vielfaches] = 0
+        add     r5, #1                  ; Faktor = Faktor + 1
+        b       while_02
+endwhile_02
+        pop     {r4-r7}
+        bx      lr
+        ENDP
+
+        ALIGN
+        END
