@@ -23,7 +23,7 @@ MAX_INDEX   EQU     1000                ; Sieb bis einschliesslich 1000
 
         AREA    MyData, DATA, ALIGN = 2
 
-primzahlen  FILL    MAX_INDEX+1, 1, 1   ; Index i <-> Zahl i, 1 = prim, 0 = nicht prim
+primzahlen  FILL    MAX_INDEX+1, 1, 1   ; Index = Zahl, 1 = prim, 0 = nicht prim
 
 ;********************************************
 ; Code section, aligned on 8-byte boundary
