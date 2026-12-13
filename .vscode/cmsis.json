@@ -1,0 +1,15 @@
+{
+    "targetSet": {
+        "Programs/PrimzahlSiebWS26ASM/PrimzahlSiebWS26ASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/PrimzahlSiebW26ASM/PrimzahlSiebW26ASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/TestNewFont/TestNewFont": {
+            "activeTargetType": "ITSboard"
+        }
+    },
+    "activeSolution": "../Programs/TestNewFont/TestNewFont.csolution.yml",
+    "activeTarget": "ITSboard"
+}
