@@ -10,6 +10,6 @@
             "activeTargetType": "ITSboard"
         }
     },
-    "activeSolution": "../Programs/TestNewFont/TestNewFont.csolution.yml",
-    "activeTarget": "ITSboard"
+    "activeSolution": "../Programs/PrimzahlSiebW26ASM/PrimzahlSiebW26ASM.csolution.yml",
+    "activeTarget": "ITSboard_Assembly"
 }

@@ -117,7 +117,7 @@
   "cmake.ignoreCMakeListsMissing": true,
   "C_Cpp_Runner.msvcBatchPath": "",
   "clangd.arguments": [
-    "--compile-commands-dir=${workspaceFolder}/Programs/TestNewFont/out/TestNewFont/ITSboard/Debug"
+    "--compile-commands-dir=${workspaceFolder}/Programs/PrimzahlSiebW26ASM/out/PrimzahlSiebW26ASM/ITSboard_Assembly/Debug"
   ],
   "debug.hideSlowPreLaunchWarning": true,
   "debug.showInStatusBar": "never",
