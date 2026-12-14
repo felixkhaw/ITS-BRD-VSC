@@ -30,7 +30,7 @@ ausgabe     FILL    (MAX_INDEX+1)*2 ,0, 2
 ; Code section, aligned on 8-byte boundary
 ;********************************************
 
-        AREA    |.text|, CODE, READONLY, ALIGN = 3
+        AREA    |.text|, CODE, READONLY, ALIGN = 2
 
 ;--------------------------------------------
 ; main
@@ -120,13 +120,13 @@ while_03
         cmp     r6, #MAX_INDEX
         bgt     endwhile_03
 do_03
-        ldr     r8, [r4, r6]
+        ldrb     r8, [r4, r6]
 if_03   
         cmp     r8, #1
         bne     endif_03
 then_03
         strh    r6, [r5, r7]
-        add     r7, #1
+        add     r7, #2
 endif_03
         add     r6, #1
         b       while_03
