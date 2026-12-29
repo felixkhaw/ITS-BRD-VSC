@@ -8,8 +8,11 @@
         },
         "Programs/TestNewFont/TestNewFont": {
             "activeTargetType": "ITSboard"
+        },
+        "Programs/StoppuhrW26ASM/StoppuhrW26ASM": {
+            "activeTargetType": "ITSboard_Assembly"
         }
     },
-    "activeSolution": "../Programs/PrimzahlSiebW26ASM/PrimzahlSiebW26ASM.csolution.yml",
+    "activeSolution": "../Programs/StoppuhrW26ASM/StoppuhrW26ASM.csolution.yml",
     "activeTarget": "ITSboard_Assembly"
 }
